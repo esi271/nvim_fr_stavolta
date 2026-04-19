@@ -27,8 +27,25 @@ vim.pack.add {
 	src = "https://github.com/saghen/blink.cmp",
 	version = vim.version.range("^1")
     },
-
+    -- plenary
+    {
+	src = gh("nvim-lua/plenary.nvim")
+    },
+    -- harpoon
+    {
+	src = gh("theprimeagen/harpoon")
+    },
+    -- whichkey
+    {
+	src = gh("folke/which-key.nvim")
+    },
+    -- autopairs
+    {
+	src = gh("windwp/nvim-autopairs")
+    },
 }
+
+require("nvim-autopairs").setup({})
 
 require("mason").setup({})
 
@@ -39,8 +56,8 @@ require('blink.cmp').setup({
         preset = "default",
         ["<C-d>"] = { "show", "show_documentation", "hide_documentation" },
         ["<C-y>"] = { "select_and_accept" },
-        ["<C-n>"] = { "select_prev", "fallback" },
-        ["<C-p>"] = { "select_next", "fallback" },
+        ["<C-p>"] = { "select_prev", "fallback" },
+        ["<C-n>"] = { "select_next", "fallback" },
         ["<C-b>"] = { "scroll_documentation_down", "fallback" },
         ["<C-f>"] = { "scroll_documentation_up", "fallback" },
         ["<C-l>"] = { "snippet_forward", "fallback" },
